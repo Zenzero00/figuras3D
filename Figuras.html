@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Figuras 3D</title>
+  <link rel="stylesheet" href="cubo.css">
+  <link rel="stylesheet" href="piramide.css">
+  <style>
+    body {
+      background-color: #ffffff;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow: hidden;
+      gap: 150px;
+    }
+    .scene {
+      width: 300px;
+      height: 300px;
+      perspective: 1200px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cubo Hueco -->
+  <div class="scene">
+    <div class="cube" id="cube">
+      <!-- Caras Exteriores -->
+      <div class="face front"></div>
+      <div class="face back"></div>
+      <div class="face right"></div>
+      <div class="face left"></div>
+      <div class="face top"></div>
+      <div class="face bottom"></div>
+
+      <!-- Caras Interiores -->
+      <div class="face-inner front-inner"></div>
+      <div class="face-inner back-inner"></div>
+      <div class="face-inner right-inner"></div>
+      <div class="face-inner left-inner"></div>
+      <div class="face-inner top-inner"></div>
+      <div class="face-inner bottom-inner"></div>
+
+      <!-- Paredes de los huecos para la profundidad -->
+      <div class="hole front-hole"> 
+        <div class="hw hw-top"></div> <div class="hw hw-bottom"></div> <div class="hw hw-left"></div> <div class="hw hw-right"></div> 
+      </div>
+      <div class="hole back-hole"> 
+        <div class="hw hw-top"></div> <div class="hw hw-bottom"></div> <div class="hw hw-left"></div> <div class="hw hw-right"></div> 
+      </div>
+      <div class="hole right-hole"> 
+        <div class="hw hw-top"></div> <div class="hw hw-bottom"></div> <div class="hw hw-left"></div> <div class="hw hw-right"></div> 
+      </div>
+      <div class="hole left-hole"> 
+        <div class="hw hw-top"></div> <div class="hw hw-bottom"></div> <div class="hw hw-left"></div> <div class="hw hw-right"></div> 
+      </div>
+      <div class="hole top-hole"> 
+        <div class="hw hw-top"></div> <div class="hw hw-bottom"></div> <div class="hw hw-left"></div> <div class="hw hw-right"></div> 
+      </div>
+      <div class="hole bottom-hole"> 
+        <div class="hw hw-top"></div> <div class="hw hw-bottom"></div> <div class="hw hw-left"></div> <div class="hw hw-right"></div> 
+      </div>
+    </div>
+  </div>
+
+  <!-- Pirámide Cuadrangular -->
+  <div class="scene">
+    <div class="pyramid" id="pyramid">
+      <div class="pyr-face pyr-base"></div>
+      <div class="pyr-face pyr-front"></div>
+      <div class="pyr-face pyr-back"></div>
+      <div class="pyr-face pyr-right"></div>
+      <div class="pyr-face pyr-left"></div>
+    </div>
+  </div>
+
+  <script src="rotacion.js"></script>
+</body>
+</html>

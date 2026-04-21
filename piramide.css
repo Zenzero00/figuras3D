@@ -1,0 +1,65 @@
+/* piramide.css */
+
+.pyramid {
+  width: 200px;
+  height: 200px;
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(-25deg) rotateY(45deg);
+}
+
+.pyr-face {
+  position: absolute;
+  top: 50%; left: 50%;
+}
+
+.pyr-base {
+  width: 200px; 
+  height: 200px;
+  margin-left: -100px; 
+  margin-top: -100px;
+  transform: translateY(75px) rotateX(90deg);
+  background-color: #154360;
+  box-shadow: inset 0 0 30px rgba(0,0,0,0.8);
+}
+
+/* 
+  Caras triangulares de la pirámide:
+  - Base: 200
+  - Altura de la pirámide: 150
+  - Altura del triángulo (hipotenusa): sqrt(100^2 + 150^2) = 180.28
+  - Ángulo de inclinación: arctan(150/100) = 56.31 grados
+  - Rotación para recostarse hacia el centro: 90 - 56.31 = 33.69 grados
+*/
+.pyr-front, .pyr-back, .pyr-right, .pyr-left {
+  width: 200px;
+  height: 180.28px;
+  margin-left: -100px; 
+  /* Asegurar que el borde inferior "bottom" coincida con Y = 75. 
+     Dado que la altura es 180.28, margin-top = 75 - 180.28 = -105.28 */
+  margin-top: -105.28px;
+  /* clip-path crea el triángulo */
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  transform-origin: center bottom;
+}
+
+/* Se simulan las sombras por iluminación utilizando una paleta de colores azul */
+.pyr-front {
+  background-color: #3498db; /* Más brillante (frente a la luz) */
+  transform: rotateY(0deg) translateZ(100px) rotateX(33.69deg);
+}
+
+.pyr-right {
+  background-color: #2980b9;
+  transform: rotateY(90deg) translateZ(100px) rotateX(33.69deg);
+}
+
+.pyr-back {
+  background-color: #1a5276; /* Más oscura (contra la luz) */
+  transform: rotateY(180deg) translateZ(100px) rotateX(33.69deg);
+}
+
+.pyr-left {
+  background-color: #2471a3;
+  transform: rotateY(-90deg) translateZ(100px) rotateX(33.69deg);
+}
